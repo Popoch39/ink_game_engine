@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Histoire Ink</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Georgia, serif;
+        background: #1a1a1a;
+        color: #e0e0e0;
+        margin: 0;
+        padding: 20px;
+        min-height: 100vh;
+      }
+      #app {
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      #start-btn {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        font-size: 1.2em;
+        background: #4a4a4a;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        margin-bottom: 20px;
+      }
+      #start-btn:hover {
+        background: #5a5a5a;
+      }
+      #story-text {
+        background: #2a2a2a;
+        padding: 20px;
+        min-height: 300px;
+        max-height: 400px;
+        overflow-y: auto;
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+      #story-text p {
+        margin: 0 0 1em 0;
+      }
+      #story-text .end-message {
+        text-align: center;
+        font-style: italic;
+        color: #888;
+        margin-top: 2em;
+      }
+      #story-text .error {
+        color: #ff6b6b;
+      }
+      #choices {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      #choices button {
+        padding: 12px 20px;
+        font-size: 1em;
+        background: #3a5a3a;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+      }
+      #choices button:hover {
+        background: #4a6a4a;
+      }
+      /* Debug Panel */
+      #debug-panel {
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        background: #2a2a2a;
+        border: 1px solid #4a4a4a;
+        padding: 15px;
+        min-width: 200px;
+        font-family: monospace;
+        font-size: 14px;
+      }
+      #debug-panel h3 {
+        margin: 0 0 10px 0;
+        color: #888;
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+      .debug-var {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        gap: 10px;
+      }
+      .debug-var-name {
+        color: #9cdcfe;
+      }
+      .debug-var-value {
+        color: #ce9178;
+        min-width: 30px;
+        text-align: center;
+      }
+      .debug-var-controls {
+        display: flex;
+        gap: 5px;
+      }
+      .debug-var-controls button {
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        font-size: 16px;
+        font-weight: bold;
+        background: #4a4a4a;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+      }
+      .debug-var-controls button:hover {
+        background: #5a5a5a;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <button id="start-btn">Commencer l'histoire</button>
+      <div id="story-text"></div>
+      <div id="choices"></div>
+    </div>
+    <div id="debug-panel">
+      <h3>🔧 Debug Variables</h3>
+      <div id="debug-vars"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

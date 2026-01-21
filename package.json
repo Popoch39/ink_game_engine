@@ -1,0 +1,24 @@
+{
+  "name": "test_ink",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "ink:compile": "tsx scripts/compile.ts",
+    "ink:watch": "tsx scripts/watch.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.9",
+    "chokidar": "^5.0.0",
+    "inklecate": "^1.8.1",
+    "tsx": "^4.21.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4"
+  },
+  "dependencies": {
+    "inkjs": "^2.3.2"
+  }
+}
