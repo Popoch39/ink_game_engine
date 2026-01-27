@@ -20,8 +20,13 @@ export class GameEngine {
     if (!response.ok) {
       throw new Error(`Failed to load story: ${response.statusText}`)
     }
-    const jsonString = await response.text()
+    console.log("louis", response)
+    const jsonString = await response.json()
     this.story = new Story(jsonString)
+  }
+
+  private sleep(ms: number) {
+    return new Promise(res => setTimeout(res, ms))
   }
 
   async *play(): AsyncGenerator<StorySegment> {
@@ -32,11 +37,17 @@ export class GameEngine {
     this.story.ResetState()
 
     while (true) {
+      const animTime = 1000;
+      await this.sleep(animTime);
       while (this.story.canContinue) {
         const text = this.story.Continue()
+
+        this.evalCard(this.story);
+
         if (text?.trim()) {
           yield { type: 'text', content: text.trim() }
         }
+
       }
 
       if (this.story.currentChoices.length > 0) {
@@ -96,5 +107,11 @@ export class GameEngine {
 
   observeVariable(name: string, callback: (name: string, value: unknown) => void): void {
     this.story?.ObserveVariable(name, callback)
+  }
+
+
+  private evalCard(story: Story) {
+    const tags = this.story?.currentTags;
+    // do your thing
   }
 }

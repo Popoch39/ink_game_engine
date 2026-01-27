@@ -7,9 +7,10 @@ La pluie tambourine sur les vitres du Café des Ombres. Tu t'installes à ta tab
 
 Tu lèves les yeux. Une femme en manteau sombre te fixe avec des yeux d'un bleu étrange.
 
-* [L'inviter à s'asseoir]
+
+* [L'inviter à s'asseoir {confiance}]
+# earn_card_1
     "Je vous en prie."
-    ~ confiance = confiance + 1
     Elle sourit et prend place face à toi. (confiance: {confiance})
     -> conversation
 
